@@ -1,0 +1,7 @@
+﻿model,parameters,CV_AP,CV_fold_SD
+Logistic,{'model__C': 0.1},0.3303414939581029,0.022813124885643778
+Logistic,{'model__C': 1.0},0.32462188940300435,0.021927713758913114
+RandomForest,{'model__min_samples_leaf': 5},0.3584509352032896,0.012763205740497864
+RandomForest,{'model__min_samples_leaf': 20},0.3588337828839238,0.015841044925069117
+HistGradientBoosting,{'model__max_leaf_nodes': 7},0.35232605437505193,0.011594592148294202
+HistGradientBoosting,{'model__max_leaf_nodes': 15},0.3506390819877983,0.009665141525793492

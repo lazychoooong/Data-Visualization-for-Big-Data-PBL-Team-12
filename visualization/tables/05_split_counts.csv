@@ -1,0 +1,7 @@
+﻿split,VisitorType,size,sum,mean
+train,New_Visitor,1017,254,0.2497541789577188
+train,Returning_Visitor,6330,882,0.13933649289099526
+validation,New_Visitor,339,84,0.24778761061946902
+validation,Returning_Visitor,2110,294,0.13933649289099526
+test,New_Visitor,338,84,0.2485207100591716
+test,Returning_Visitor,2111,294,0.13927048792041685

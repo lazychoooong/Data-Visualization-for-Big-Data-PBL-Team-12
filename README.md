@@ -1,10 +1,21 @@
-# Data-Visualization-for-Big-Data-PBL-Team-12
 # 온라인 쇼핑 탐색 행동과 구매 전환의 관계
 ### 신규 방문자와 재방문자의 비교 분석
 
 온라인 쇼핑 세션의 탐색 행동과 구매 전환 간 관계를 분석하고, 신규 방문자와 재방문자의 차이를 시각화한 **빅데이터 시각화 PBL 프로젝트**입니다.
 
 방문자 유형별 구매 전환율을 비교하고, 상품 페이지 탐색 폭과 페이지당 탐색 강도가 구매 여부와 어떤 관계를 갖는지 살펴보았습니다. 통계 모형을 통한 관계 분석과 머신러닝을 활용한 구매 전환 예측을 함께 수행했습니다.
+
+
+## 연구 배경과 결과물
+
+온라인 쇼핑에서 여러 상품 페이지를 둘러보는 행동과 한 페이지에 오래 머무는 행동은 같은 구매 의도를 나타낼까? 본 연구는 이러한 관심에서 출발해 **상품 탐색의 폭·강도와 구매 전환의 관계**, 그리고 **신규 방문과 재방문의 차이**를 공개 데이터로 분석했습니다.
+
+**관심 분야의 문제 발견 → 공개 데이터 분석 → 통계 검정과 예측 비교 → 논문 구성에 맞춘 연구 결과 정리 → 학회 발표용 자료 제작**의 흐름으로 결과물을 구성했습니다. 관측 전환율 차이와 행동 정보의 추가 예측 가치를 구분하고, 유의하지 않은 상호작용 결과도 함께 보고합니다.
+
+- 연구진: 이은총, 한정원, 문지훈 / 덕성여자대학교 데이터사이언스학과
+- [전체 연구 노트북](code/Shopping_Behavior_All_in_One.ipynb) · [데이터와 출처](data/README.md) · [발표자료 PDF](visualization/시각화_발표자료.pdf)
+- 논문 구성과 발표 내용의 연결은 [연구 결과물 안내](docs/RESEARCH_OUTPUTS.md)를 참고하세요.
+- 제공된 자료에는 별도의 논문 원고와 학회명·발표일 정보가 포함되어 있지 않습니다. 논문 제출·게재 또는 학회 발표 완료 여부를 이 저장소의 확정 성과로 표기하지 않습니다.
 
 ## 1. 연구 질문
 
@@ -48,6 +59,8 @@
 | `Revenue` | 구매 발생 여부 |
 
 `PageValues`, `BounceRates`, `ExitRates`는 산정 시점과 주 분석의 예측 목적을 고려해 주 예측 변수에서 제외했습니다. 해당 변수들을 추가한 결과는 별도의 진단 비교로 제시했습니다.
+
+관련성 분석은 개발 표본 9,796건 중 상품 페이지를 열람한 9,764건을 사용합니다. 예측 평가는 별도로 보류한 2,449건을 사용합니다.
 
 ## 3. 분석 과정
 
@@ -162,52 +175,62 @@ AP는 평균정밀도를 의미하며, Brier score는 예측 확률의 오차를
 | 변수 묶음별 성능 비교 | 탐색 행동 및 집계 지표 추가에 따른 성능 변화 |
 | 방문자 유형별 순열 중요도 | 변수의 예측 기여도 |
 
-그림은 PNG·PDF·SVG 형식으로 제공하며, PNG는 600dpi로 저장합니다.
+그림 11종은 PNG·PDF·SVG 형식으로 제공합니다. 전체 목록은 [시각화 안내](visualization/README.md)를 참고하세요.
 
-## 6. 프로젝트 파일
+![개발 표본의 방문 유형별 구매 전환율](visualization/figures/01_conversion.png)
 
-아래 경로는 제공 패키지를 압축 해제한 폴더를 기준으로 합니다.
+![상품 탐색 폭과 조정 구매확률](visualization/figures/04_adjusted_logBreadth.png)
 
-| 경로 | 설명 |
-|---|---|
-| `Shopping_Behavior_All_in_One.ipynb` | 분석 설명과 실행 코드를 포함한 노트북 |
-| `run_analysis.py` | 전체 분석 실행 스크립트 |
-| `requirements.txt` | 필요한 Python 패키지 |
-| `data/online_shoppers_intention.csv` | UCI 원본 데이터 |
-| `START_HERE_KO.md` | 실행 안내 |
-| `VERIFIED_RUN_KO.md` | 제공된 분석의 실행 점검 기록 |
-| `example_results/tables/` | 분석 결과표 28개 |
-| `example_results/figures/` | 주요 그림 11개, 각 PNG·PDF·SVG |
-| `example_results/models/` | 통계 모형 요약 |
-| `example_results/RESULTS_README_KO.md` | 결과 해석 요약 |
-| `example_results/run_metadata.json` | 데이터 해시·패키지 버전·난수 시드·모델 설정 |
-| `outputs/` | 재실행 시 생성되는 결과 폴더 |
+![입력 변수 구성별 시험 성능](visualization/figures/08_feature_ablation.png)
 
-`models/`에는 회귀 요약이 저장되며, 학습된 모델 객체 파일은 포함하지 않습니다.
+마지막 그림의 집계 지표 추가 모델은 진단용입니다. 주 분석 비교는 Context_only와 Primary_behavior이며, 성능 차이의 통계적 유의성과 외부 일반화는 검증하지 않았습니다.
+
+## 6. 저장소 구성
+
+```text
+├── README.md
+├── requirements.txt
+├── data/                   # 원본 CSV, 출처 및 변수 설명
+├── code/                   # 개조식 설명과 주석을 포함한 전체 분석
+├── visualization/          # 제공된 결과 그림 11종, 결과표 28개, 발표 PDF
+│   ├── figures/
+│   ├── tables/
+│   ├── models/             # 통계 모형 요약 텍스트
+│   ├── run_metadata.json
+│   └── 시각화_발표자료.pdf
+└── docs/                   # 실행 안내, 연구 결과물 연결, 패키지 점검 기록
+```
+
+`visualization/`은 제공된 기본 설정 분석 결과를 보존합니다. 재실행 결과는 별도의 `outputs/`에 생성됩니다. 학습된 모델 객체는 포함하지 않으며 코드로 재학습합니다.
 
 ## 7. 실행 방법
 
 ### Google Colab
 
-1. `Shopping_Behavior_All_in_One.ipynb`를 Google Colab에 업로드합니다.
-2. **런타임 → 모두 실행**을 선택합니다.
-3. 실행 완료 후 `shopping_results.zip`을 다운로드합니다.
+1. `code/Shopping_Behavior_All_in_One.ipynb`를 Colab에 업로드합니다.
+2. **런타임 → 모두 실행**을 선택합니다. 필요한 패키지는 없는 경우 설치합니다.
+3. 생성되는 `shopping_results.zip`을 다운로드합니다. GPU는 필요하지 않습니다.
 
-원본 CSV가 노트북에 내장되어 있어 별도의 데이터 업로드나 경로 수정 없이 실행하도록 구성되어 있습니다. GPU는 필요하지 않습니다.
+단독 업로드 시 같은 원본 CSV의 압축 내장본을 사용합니다. 저장소 CSV가 있으면 해당 파일을 우선 읽고 원본 해시를 검사합니다.
 
 ### 로컬 Python
 
-Python 3.11 이상 환경에서 프로젝트 폴더로 이동한 뒤 실행합니다.
+Python 3.11 이상에서 저장소 루트로 이동한 뒤 실행합니다.
 
 ```bash
+python -m venv .venv
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
+# macOS/Linux에서는 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python run_analysis.py
+python code/run_analysis.py
 ```
 
-- 기본 설정은 `FAST=False`입니다.
-- `FAST=True`는 빠른 실행 점검용이며, 최종 결과는 기본 설정으로 생성합니다.
-- 노트북과 스크립트는 같은 출력 경로를 사용하므로 한 번에 하나만 실행합니다.
-- 패키지 버전과 실행 환경에 따라 소수점 이하 결과나 실행시간이 달라질 수 있습니다.
+- 노트북은 Jupyter 환경에서도 위에서 아래로 실행할 수 있습니다. 필요 시 `python -m pip install notebook` 후 `python -m notebook`을 실행합니다.
+- 기본값 `FAST=False`로 최종 결과를 생성합니다. `SHOPPING_FAST=1` 환경변수는 빠른 동작 점검용이며 최종 수치와 다를 수 있습니다.
+- 출력: 루트의 `outputs/`와 `shopping_results.zip`. 노트북과 스크립트는 한 번에 하나만 실행하세요.
+- 패키지 버전·환경에 따라 수치와 실행시간이 달라질 수 있습니다. 원본 환경은 [실행 메타데이터](visualization/run_metadata.json)에 기록되어 있습니다.
+- 상세 안내: [실행 안내](docs/START_HERE_KO.md), [이번 통합 점검 기록](docs/PACKAGE_CHECKS.md).
 
 ## 8. 사용 기술
 
